@@ -1,0 +1,13 @@
+requests
+python-dotenv
+pandas
+openpyxl
+polars
+pyarrow
+duckdb
+sqlalchemy
+scikit-learn
+joblib
+matplotlib
+seaborn
+cdsapi>=0.7.7

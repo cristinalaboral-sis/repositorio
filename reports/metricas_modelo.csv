@@ -1,0 +1,2 @@
+modelo,r2,mae,rmse,mejores_parametros,registros_entrenamiento,registros_prueba
+RandomForestRegressor,0.7448660990874516,2.3280153905514767,3.033103661136974,"{'regressor__max_depth': 10, 'regressor__min_samples_split': 2, 'regressor__n_estimators': 50}",3336,840
