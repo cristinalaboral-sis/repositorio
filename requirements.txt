@@ -9,4 +9,7 @@ duckdb
 sqlalchemy>=2.0,<3.0
 scikit-learn
 joblib
+matplotlib
+seaborn
+ipykernel
 

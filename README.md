@@ -1,9 +1,10 @@
 # 🌦️ Pipeline End-to-End de Predicción Climática en Argentina
 
 **Data Science II: Machine Learning para la Ciencia de Datos — Coderhouse**
+
 ---
 
-## 📌 Descripción del Proyecto
+## Descripción del Proyecto
 
 Este proyecto implementa un pipeline de Ciencia de Datos para predecir la **temperatura máxima diaria del día siguiente (t+1)** en seis localidades de Argentina: CABA, Cariló, Córdoba, Mar del Plata, Mendoza y Pinamar.
 
@@ -13,7 +14,7 @@ El proyecto integra las etapas de ingesta de datos mediante API, procesamiento, 
 
 ---
 
-## 🏗️ Arquitectura del Pipeline
+## Arquitectura del Pipeline
 
 El proyecto está organizado en las siguientes etapas:
 
@@ -26,7 +27,7 @@ El proyecto está organizado en las siguientes etapas:
 
 ---
 
-## 🛠️ Stack Tecnológico
+## Stack Tecnológico
 
 - **Lenguaje:** Python 3.12+
 - **Ingesta:** Requests, python-dotenv y WeatherAPI.
@@ -34,11 +35,12 @@ El proyecto está organizado en las siguientes etapas:
 - **Persistencia:** SQLAlchemy 2.0 y SQLite.
 - **Machine Learning:** Scikit-Learn, Pipeline, ColumnTransformer, TimeSeriesSplit y GridSearchCV.
 - **Serialización:** Joblib.
-- **Análisis de datos:** Pandas y NumPy.
+- **Análisis de datos:** Pandas, NumPy, Matplotlib y Seaborn.
+- **Visualización:** Jupyter Notebook.
 
 ---
 
-## 📁 Estructura del Repositorio
+## Estructura del Repositorio
 
 ```text
 ├── data/
@@ -54,6 +56,9 @@ El proyecto está organizado en las siguientes etapas:
 ├── models/
 │   └── modelo_temp_max.joblib
 │
+├── notebooks/
+│   └── 01_eda_visual.ipynb
+│
 ├── reports/
 │   ├── metricas_modelo.csv
 │   ├── comparacion_baseline.csv
@@ -63,13 +68,13 @@ El proyecto está organizado en las siguientes etapas:
 │   ├── 01_conexion_weatherapi.py
 │   ├── 02_descarga_historico_weatherapi.py
 │   ├── 03_verificar_descarga.py
-│   ├── 04_recuperar_datos_faltantes.py
+│   ├── 04_recuperar_faltantes.py
 │   ├── 05_control_calidad.py
 │   ├── 06_analisis_valores_extremos.py
 │   ├── 07_procesamiento_polars_duckdb.py
 │   ├── 08_guardar_sqlite.py
 │   ├── 09_inspeccionar_sqlite.py
-│   ├── 10_evaluacion_adicional.py 
+│   ├── 10_evaluacion_adicional.py
 │   └── train.py
 │
 ├── .env.example
@@ -78,12 +83,12 @@ El proyecto está organizado en las siguientes etapas:
 └── requirements.txt
 ```
 
-## ⚙️ Guía de Instalación y Reproducción
+## Guía de Instalación y Reproducción
 
 ### 1. Clonar el repositorio
 
 ```bash
-git clone <URL_DE_TU_REPOSITORIO>
+git clone https://github.com/cristinalaboral-sis/repositorio.git
 cd repositorio
 ```
 
@@ -120,14 +125,16 @@ En Windows:
 ```powershell
 copy .env.example .env
 ```
+
 En Linux/macOS:
 
 ```bash
 cp .env.example .env
 ```
-Editar el archivo `.env` y colocar la clave de acceso:
-```text
 
+Editar el archivo `.env` y colocar la clave de acceso:
+
+```text
 WEATHERAPI_KEY=tu_api_key_aqui
 ```
 
@@ -135,7 +142,7 @@ No compartir ni subir el archivo `.env` al repositorio.
 
 ---
 
-## ▶️ Ejecución del Pipeline
+## Ejecución del Pipeline
 
 Los scripts deben ejecutarse en el siguiente orden.
 
@@ -144,9 +151,11 @@ Los scripts deben ejecutarse en el siguiente orden.
 ```bash
 python src/01_conexion_weatherapi.py
 python src/02_descarga_historico_weatherapi.py
-python src/03_recuperar_datos_faltantes.py
-python src/04_verificar_descarga.py
+python src/03_verificar_descarga.py
+python src/04_recuperar_faltantes.py
 ```
+
+El script `04_recuperar_faltantes.py` se ejecuta cuando la verificación detecta fechas faltantes.
 
 ### Fase 2: Control de calidad, procesamiento y persistencia
 
@@ -167,14 +176,27 @@ python src/10_evaluacion_adicional.py
 
 El entrenamiento genera el modelo y sus métricas. La evaluación adicional compara sus predicciones con un baseline de persistencia y analiza el desempeño por localidad.
 
+### Análisis exploratorio visual
+
+El notebook `notebooks/01_eda_visual.ipynb` complementa el pipeline mediante gráficos para explorar los datos climáticos y visualizar el desempeño del modelo.
+
+Incluye:
+
+- Distribución de temperaturas máximas.
+- Comparación de temperaturas máximas por localidad.
+- Evolución mensual de las temperaturas máximas.
+- Matriz de correlación entre variables climáticas.
+- Comparación de temperaturas reales y predichas por el modelo.
+
+Para ejecutarlo, abrir el archivo desde VS Code o Jupyter Notebook y ejecutar sus celdas. Se debe seleccionar un entorno de Python que tenga instaladas las dependencias del proyecto.
+
 ---
 
-## 📊 Resultados y Evaluación del Modelo
+## Resultados y Evaluación del Modelo
 
 ### Comparación global vs. baseline
 
 Se comparó el modelo Random Forest optimizado con un método de referencia (baseline de persistencia), que utiliza la temperatura máxima del día actual para estimar la del día siguiente.
-
 
 | Modelo | R² | MAE (°C) | RMSE (°C) |
 | :--- | :---: | :---: | :---: |
@@ -206,7 +228,7 @@ Los resultados corresponden a una separación cronológica de entrenamiento y pr
 
 ---
 
-## 📂 Archivos de resultados
+## Archivos de resultados
 
 Los reportes generados se guardan en la carpeta `reports/`:
 
@@ -218,13 +240,15 @@ El modelo entrenado se guarda en `models/modelo_temp_max.joblib`.
 
 ---
 
-## ⚠️ Consideraciones
+## Consideraciones
 
 Los datos utilizados provienen de WeatherAPI y corresponden a información histórica proporcionada por el servicio. Los resultados del modelo dependen de las variables disponibles, el período analizado y las localidades seleccionadas.
 
 El proyecto tiene fines educativos y de análisis de datos. Sus predicciones no deben interpretarse como pronósticos meteorológicos oficiales.
 
-## 🌐 Fuente de los Datos
+---
+
+## Fuente de los Datos
 
 Los datos climáticos utilizados en este proyecto fueron obtenidos mediante la API de **WeatherAPI**, utilizando su servicio de consulta de datos históricos (*History API*).
 
