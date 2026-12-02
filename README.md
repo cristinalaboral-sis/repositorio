@@ -69,8 +69,8 @@ El proyecto está organizado en las siguientes etapas:
 │   ├── 07_procesamiento_polars_duckdb.py
 │   ├── 08_guardar_sqlite.py
 │   ├── 09_inspeccionar_sqlite.py
-│   ├── train.py
-│   └── 10_evaluacion_adicional.py
+│   ├── 10_evaluacion_adicional.py 
+│   └── train.py
 │
 ├── .env.example
 ├── .gitignore
