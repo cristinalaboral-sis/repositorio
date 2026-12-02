@@ -1,13 +1,12 @@
+
 requests
 python-dotenv
 pandas
-openpyxl
+numpy
 polars
 pyarrow
 duckdb
-sqlalchemy
+sqlalchemy>=2.0,<3.0
 scikit-learn
 joblib
-matplotlib
-seaborn
-cdsapi>=0.7.7
+
