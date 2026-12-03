@@ -1,19 +1,26 @@
-# Claves y credenciales privadas (NUNCA subir)
-.env
-.env.local
-*.env
-
-# Entornos virtuales
-venv/
-.venv/
-env/
-ENV/
-
 # Python y caché
 __pycache__/
 *.py[cod]
 *$py.class
 *.pyd
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+
+# Bases de datos
+*.db
+*.sqlite
+*.sqlite3
+
+# Modelos entrenados
+*.joblib
 
 # Jupyter Notebooks
 .ipynb_checkpoints/
